@@ -1,0 +1,57 @@
+[package]
+name = "neruvik-elastic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[dependencies]
+neruvik-plugin-sdk = { git = "https://github.com/Neruvik/Neruvik-IDE.git", rev = "a8753c391a5e18c9fefde005298ce08aeb58b644" }
+neruvik-plugin-api = { git = "https://github.com/Neruvik/Neruvik-IDE.git", rev = "a8753c391a5e18c9fefde005298ce08aeb58b644" }
+neruvik-locales = { git = "https://github.com/Neruvik/Neruvik-IDE.git", rev = "a8753c391a5e18c9fefde005298ce08aeb58b644" }
+rust-i18n = "4"
+url = { version = "2", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "cookies", "system-proxy", "macos-system-configuration"] }
+serde = "1"
+serde_json = "1"
+
+[dev-dependencies]
+neruvik-plugin-host = { git = "https://github.com/Neruvik/Neruvik-IDE.git", rev = "a8753c391a5e18c9fefde005298ce08aeb58b644" }
+tempfile = "3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+string_add = "warn"
+wildcard_imports = "warn"
+dbg_macro = "warn"
+todo = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+module_inception = "allow"
+enum_glob_use = "allow"
+# GUI geometry: counts and pixel sizes move between usize and f32 all the time,
+# far below the range where f32 loses precision.
+cast_precision_loss = "allow"
+# Micro-optimizations that read worse than the plain assignment or push_str(&format!()).
+assigning_clones = "allow"
+format_push_string = "allow"
+format_collect = "allow"
+# Flags `self` next to `shelf` and similar; rarely a real mix-up.
+similar_names = "allow"
